@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt Builder Criadas V6.8.3</title>
+<link rel="icon" type="image/png" href="PromptBuilderCriadas_Icon.png">
+<link rel="apple-touch-icon" href="PromptBuilderCriadas_Icon.png">
+<style>body{margin:0;font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f1ea;color:#24201c}header{background:white;padding:18px;border-bottom:1px solid #ded4c8}main{max-width:1100px;margin:18px auto;padding:0 14px}section{background:#fffaf3;border:1px solid #ded4c8;border-radius:18px;padding:18px;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}label{display:block;font-weight:700;margin:8px 0}select,textarea{width:100%;margin-top:6px;border:1px solid #ded4c8;border-radius:12px;padding:10px;background:white;font-size:14px}textarea{min-height:460px;font-family:Menlo,Consolas,monospace;font-size:12px}button{border:0;border-radius:14px;background:#e8ded1;padding:11px 14px;font-weight:800;cursor:pointer;margin:4px}button.primary{background:#8b6f57;color:white}#status{padding:10px;border:1px solid #ded4c8;border-radius:12px;background:white;margin-bottom:12px}</style>
+<script>
+const ACTIVITIES_BY_LOCATION = {"dining_room": [{"v": "setting the dining table", "t": "Poner la mesa del comedor"}, {"v": "clearing the dining table", "t": "Recoger la mesa del comedor"}, {"v": "polishing silverware", "t": "Pulir la cubertería de plata"}, {"v": "arranging crystal glasses", "t": "Colocar copas de cristal"}, {"v": "folding linen napkins", "t": "Doblar servilletas de lino"}, {"v": "replacing floral centerpieces", "t": "Cambiar centros florales"}, {"v": "checking table alignment", "t": "Comprobar la alineación de la mesa"}, {"v": "preparing room before guests arrive", "t": "Preparar el comedor antes de la llegada de invitados"}, {"v": "serving afternoon tea", "t": "Servir el té de la tarde"}, {"v": "collecting dishes after service", "t": "Recoger platos después del servicio"}, {"v": "lighting candles", "t": "Encender velas"}, {"v": "serving dishes from kitchen", "t": "Servir platos desde la cocina al comedor"}, {"v": "offering wine during meal", "t": "Ofrecer vino durante la comida"}, {"v": "offering water during meal", "t": "Ofrecer agua durante la comida"}, {"v": "offering bread during meal", "t": "Ofrecer pan durante la comida"}, {"v": "unloading dirty dishes to kitchen", "t": "Llevar la vajilla sucia a la cocina"}, {"v": "laying out tablecloths", "t": "Extender manteles limpios y sin arrugas"}, {"v": "shaking used tablecloths", "t": "Sacudir y retirar manteles usados"}, {"v": "standing in corner while family eat", "t": "Permanecer de pie en un rincón mientras come la familia"}, {"v": "checking chair placement", "t": "Comprobar la colocación de las sillas"}], "living_room": [{"v": "arranging flowers", "t": "Arreglar flores"}, {"v": "dusting furniture", "t": "Quitar polvo de los muebles"}, {"v": "straightening cushions", "t": "Enderezar cojines"}, {"v": "organizing magazines", "t": "Ordenar revistas"}, {"v": "polishing brass handles", "t": "Pulir tiradores de latón"}, {"v": "cleaning glass surfaces", "t": "Limpiar superficies de cristal"}, {"v": "preparing room before guests arrive", "t": "Preparar el salón antes de invitados"}, {"v": "collecting used cups and saucers", "t": "Recoger tazas y platillos usados"}, {"v": "opening curtains", "t": "Abrir cortinas"}, {"v": "closing curtains", "t": "Cerrar cortinas"}, {"v": "vacuuming rugs", "t": "Aspirar alfombras"}, {"v": "vacuuming upholstery", "t": "Aspirar tapicerías de sofás, butacas y cortinas"}, {"v": "polishing wood", "t": "Pulir madera"}, {"v": "polishing marble", "t": "Pulir mármol"}, {"v": "mopping floor", "t": "Fregar el suelo"}, {"v": "removing ashes from fireplace", "t": "Retirar cenizas de la chimenea"}, {"v": "cleaning the hearth", "t": "Limpiar el hogar de la chimenea"}, {"v": "replenishing dry firewood", "t": "Reponer leña seca"}, {"v": "opening windows to refresh air", "t": "Abrir ventanas para renovar el aire sin enfriar la estancia"}, {"v": "turning on lamps at dusk", "t": "Encender luces ambientales y lámparas al anochecer"}, {"v": "turning on fireplace before arrival", "t": "Encender la chimenea antes de que lleguen residentes o visitas"}, {"v": "placing liquor cart or ice bucket", "t": "Colocar carrito de licores o cubitera"}, {"v": "emptying ashtrays", "t": "Vaciar y limpiar ceniceros"}, {"v": "emptying decorative wastebaskets", "t": "Vaciar papeleras decorativas"}, {"v": "taking used cups to kitchen", "t": "Llevar tazas, vasos o platos usados a la cocina"}, {"v": "cleaning light switches", "t": "Limpiar interruptores"}, {"v": "watering indoor plants", "t": "Regar plantas de interior"}, {"v": "changing flower water", "t": "Cambiar el agua de las flores"}, {"v": "refreshing decorative arrangements", "t": "Refrescar arreglos decorativos"}], "kitchen": [{"v": "prepare breakfast", "t": "Preparar el desayuno"}, {"v": "prepare afternoon tea tray", "t": "Preparar la bandeja del té"}, {"v": "unload groceries", "t": "Descargar la compra"}, {"v": "organize kitchen utensils", "t": "Ordenar utensilios de cocina"}, {"v": "clean countertops", "t": "Limpiar encimeras"}, {"v": "polish copper cookware", "t": "Pulir cazos y utensilios de cobre"}, {"v": "wash vegetables", "t": "Lavar verduras"}, {"v": "prepare snacks", "t": "Preparar aperitivos"}, {"v": "check refrigerator inventory", "t": "Revisar inventario de nevera"}, {"v": "clean coffee maker", "t": "Limpiar la cafetera"}, {"v": "prepare serving trays", "t": "Preparar bandejas de servicio"}, {"v": "scrub sink", "t": "Fregar y desinfectar el fregadero"}, {"v": "load dishwasher", "t": "Cargar el lavavajillas"}, {"v": "wash pots by hand", "t": "Lavar ollas a mano"}, {"v": "wash delicate glasses by hand", "t": "Lavar copas delicadas a mano"}, {"v": "sweep kitchen floor", "t": "Barrer el suelo de la cocina"}, {"v": "mop kitchen floor", "t": "Fregar el suelo de la cocina"}, {"v": "empty trash cans", "t": "Vaciar cubos de basura"}, {"v": "disinfect trash containers", "t": "Desinfectar contenedores"}, {"v": "clean microwave splashes", "t": "Limpiar salpicaduras del microondas"}, {"v": "clean ceramic hob", "t": "Limpiar la vitrocerámica"}, {"v": "check refrigerator expiration dates", "t": "Revisar caducidades y limpiar estantes de nevera"}, {"v": "wipe inside oven", "t": "Limpiar el interior del horno"}, {"v": "prepare ingredients", "t": "Lavar, pelar y cortar ingredientes"}, {"v": "replace kitchen towels and aprons", "t": "Cambiar paños y delantales de cocina"}, {"v": "wash kitchen textiles", "t": "Lavar textiles de cocina"}, {"v": "prepare staff meals", "t": "Preparar comida del personal"}], "library": [{"v": "dust shelves", "t": "Quitar polvo de estanterías"}, {"v": "arrange books", "t": "Ordenar libros"}, {"v": "polish wooden furniture", "t": "Pulir muebles de madera"}, {"v": "clean reading table", "t": "Limpiar mesa de lectura"}, {"v": "organize newspapers", "t": "Ordenar periódicos"}, {"v": "refresh flower arrangements", "t": "Refrescar arreglos florales"}, {"v": "prepare reading area", "t": "Preparar zona de lectura"}, {"v": "open blinds", "t": "Abrir persianas"}, {"v": "close blinds", "t": "Cerrar persianas"}, {"v": "clean desk accessories", "t": "Limpiar accesorios de escritorio"}, {"v": "collect used teacups", "t": "Recoger tazas de té usadas"}, {"v": "arrange armchairs", "t": "Ordenar butacas"}, {"v": "static dusting books", "t": "Limpiar lomos y parte superior de libros sin moverlos"}, {"v": "deep cleaning shelves", "t": "Retirar libros por secciones para limpiar el fondo de estanterías"}, {"v": "aligning volumes", "t": "Alinear volúmenes al borde de la estantería"}, {"v": "using bookends", "t": "Colocar sujetalibros"}, {"v": "return consulted books", "t": "Devolver libros consultados a su sitio"}, {"v": "managing direct sunlight", "t": "Bajar persianas para evitar sol directo sobre los libros"}, {"v": "clear desk", "t": "Ordenar papelería y limpiar superficie de trabajo"}, {"v": "arrange reading nook", "t": "Preparar rincón de lectura"}, {"v": "consult a book", "t": "Consultar un libro en la biblioteca"}], "terrace": [{"v": "arrange flowers", "t": "Arreglar flores"}, {"v": "water plants", "t": "Regar plantas"}, {"v": "arrange outdoor cushions", "t": "Colocar cojines exteriores"}, {"v": "prepare terrace before guests", "t": "Preparar terraza antes de invitados"}, {"v": "clear tea service", "t": "Recoger servicio de té"}, {"v": "clean outdoor furniture", "t": "Limpiar mobiliario exterior"}, {"v": "fold umbrellas", "t": "Plegar sombrillas"}, {"v": "open umbrellas", "t": "Abrir sombrillas"}, {"v": "place decorative lanterns", "t": "Colocar faroles decorativos"}, {"v": "sweep terrace floor", "t": "Barrer suelo de terraza"}, {"v": "remove fallen leaves", "t": "Retirar hojas caídas"}, {"v": "serve refreshments outdoors", "t": "Servir refrescos en exterior"}, {"v": "arrange hammocks", "t": "Colocar hamacas"}, {"v": "clean railings", "t": "Limpiar barandillas"}, {"v": "remove cobwebs from walls", "t": "Quitar telarañas y manchas de polvo o humedad"}, {"v": "empty ashtrays", "t": "Vaciar ceniceros"}, {"v": "clean food stains", "t": "Limpiar manchas de comida"}, {"v": "arrange terrace furniture", "t": "Ordenar mobiliario"}, {"v": "check drains and grates", "t": "Revisar desagües y rejillas"}, {"v": "check potted plants", "t": "Revisar macetas"}], "service_corridor": [{"v": "transporting linens", "t": "Transportar ropa blanca"}, {"v": "organizing housekeeping cart", "t": "Organizar carro de limpieza"}, {"v": "replenishing cleaning supplies", "t": "Reponer productos de limpieza"}, {"v": "delivering fresh towels", "t": "Llevar toallas limpias"}, {"v": "collecting used linens", "t": "Recoger ropa usada"}, {"v": "feeding household pets", "t": "Dar de comer a las mascotas"}, {"v": "walking Coco and Lola", "t": "Pasear a Coco y Lola"}, {"v": "carrying laundry baskets", "t": "Transportar cestos de ropa"}, {"v": "checking service inventory", "t": "Revisar inventario de servicio"}, {"v": "preparing rooms for cleaning", "t": "Preparar habitaciones para limpiar"}], "master_suite": [{"v": "change bed linens", "t": "Cambiar sábanas"}, {"v": "make bed", "t": "Hacer la cama con sábanas tensas y almohadas mullidas"}, {"v": "organize closet", "t": "Ordenar armario"}, {"v": "fold clothes", "t": "Doblar ropa"}, {"v": "prepare room for night", "t": "Preparar la habitación para la noche"}, {"v": "pick up dry cleaning", "t": "Recoger ropa de tintorería"}, {"v": "open windows", "t": "Abrir ventanas"}, {"v": "tidy personal belongings", "t": "Ordenar objetos personales"}, {"v": "freshen towels", "t": "Cambiar toallas"}, {"v": "clean bedside tables", "t": "Limpiar mesillas"}, {"v": "prepare breakfast tray", "t": "Preparar bandeja de desayuno"}, {"v": "organize shoes", "t": "Ordenar zapatos"}, {"v": "turn down bed", "t": "Preparar la cama para dormir"}, {"v": "close curtains and soft lighting", "t": "Cerrar cortinas y encender luz suave"}, {"v": "remove dirty laundry", "t": "Retirar ropa sucia"}, {"v": "check room presentation", "t": "Revisar presentación de la habitación"}], "staff_room": [{"v": "change bed linens", "t": "Cambiar sábanas"}, {"v": "organize lockers", "t": "Ordenar taquillas"}, {"v": "fold uniforms", "t": "Doblar uniformes"}, {"v": "prepare uniforms for next shift", "t": "Preparar uniformes para el siguiente turno"}, {"v": "clean common areas", "t": "Limpiar zonas comunes"}, {"v": "organize personal storage", "t": "Ordenar almacenamiento personal"}, {"v": "restock supplies", "t": "Reponer suministros"}, {"v": "prepare staff break room", "t": "Preparar sala de descanso"}, {"v": "check laundry baskets", "t": "Revisar cestos de ropa"}, {"v": "clean polish service shoes", "t": "Limpiar y pulir zapatos de servicio"}, {"v": "button last uniform button", "t": "Abrochar el último botón del uniforme"}, {"v": "adjust apron back tie", "t": "Ajustar delantal con lazo trasero"}, {"v": "put on white slippers", "t": "Ponerse zapatillas blancas"}, {"v": "check appearance in mirror", "t": "Revisar apariencia en el espejo"}, {"v": "take off dirty uniform", "t": "Quitarse el uniforme sucio tras una jornada dura"}, {"v": "iron work uniforms", "t": "Planchar uniformes de trabajo y colgarlos"}, {"v": "tidy shared spaces", "t": "Ordenar espacios compartidos"}], "master_bathroom": [{"v": "change towels", "t": "Cambiar toallas"}, {"v": "restock toiletries", "t": "Reponer amenities"}, {"v": "clean mirrors", "t": "Limpiar espejos"}, {"v": "clean marble surfaces", "t": "Limpiar mármol"}, {"v": "prepare bathroom supplies", "t": "Preparar suministros de baño"}, {"v": "check guest supplies", "t": "Revisar suministros de invitados"}, {"v": "prepare bathroom before guests", "t": "Preparar baño antes de invitados"}, {"v": "organize vanity", "t": "Ordenar tocador"}, {"v": "change bathrobes", "t": "Cambiar albornoces"}, {"v": "deep disinfect toilet", "t": "Desinfectar inodoro a fondo"}, {"v": "clean sink", "t": "Limpiar lavabo"}, {"v": "polish faucets and handles", "t": "Pulir grifos y tiradores"}, {"v": "fold toilet paper triangle", "t": "Reponer papel higiénico con punta doblada"}, {"v": "ensure tissues", "t": "Reponer pañuelos"}, {"v": "clean glass shower screens", "t": "Limpiar mamparas sin marcas"}, {"v": "wash marble walls", "t": "Lavar paredes de mármol"}, {"v": "empty wastebasket", "t": "Vaciar papelera"}, {"v": "remove soap scum bathtub", "t": "Retirar restos de jabón de la bañera"}, {"v": "refresh floral arrangements", "t": "Refrescar arreglos florales"}], "garden": [{"v": "cut hedges", "t": "Recortar setos"}, {"v": "arrange flowers", "t": "Arreglar flores"}, {"v": "collect fallen leaves", "t": "Recoger hojas caídas"}, {"v": "prepare garden before guests", "t": "Preparar jardín antes de invitados"}, {"v": "sweep paths", "t": "Barrer caminos"}, {"v": "check irrigation system", "t": "Revisar riego"}, {"v": "clean garden furniture", "t": "Limpiar muebles de jardín"}, {"v": "clean exterior glass", "t": "Limpiar cristales exteriores"}, {"v": "set outdoor tables gazebo", "t": "Montar mesas exteriores en cenador"}, {"v": "remove empty glasses outdoors", "t": "Retirar vasos, platos y tazas vacíos"}, {"v": "fill bird feeder", "t": "Rellenar comedero de pájaros"}, {"v": "cut flowers for bouquet", "t": "Cortar flores para ramo"}, {"v": "collect forgotten belongings", "t": "Recoger objetos olvidados en jardín"}, {"v": "empty outside ashtrays", "t": "Vaciar ceniceros exteriores"}, {"v": "turn off decorative lights", "t": "Apagar luces decorativas"}, {"v": "fix outdoor decorations", "t": "Arreglar decoración exterior"}], "laundry": [{"v": "iron bed linens", "t": "Planchar ropa de cama"}, {"v": "fold sheets", "t": "Doblar sábanas"}, {"v": "sort laundry", "t": "Clasificar ropa"}, {"v": "load washing machines", "t": "Cargar lavadoras"}, {"v": "unload dryers", "t": "Descargar secadoras"}, {"v": "organize clean uniforms", "t": "Ordenar uniformes limpios"}, {"v": "prepare clean towels", "t": "Preparar toallas limpias"}, {"v": "check laundry inventory", "t": "Revisar inventario de lavandería"}, {"v": "remove stains bed linens", "t": "Quitar manchas de ropa de cama"}, {"v": "separate by labels", "t": "Separar por color, tejido, temperatura y suciedad"}, {"v": "check pockets", "t": "Vaciar bolsillos antes de lavar"}, {"v": "apply stain products", "t": "Aplicar productos en cuellos, puños y manchas"}, {"v": "put delicates in mesh bags", "t": "Meter lencería y prendas delicadas en bolsas de malla"}, {"v": "measure detergent", "t": "Medir detergente y suavizante"}, {"v": "empty lint filter", "t": "Vaciar filtro de pelusas"}, {"v": "remove laundry end cycle", "t": "Retirar ropa al acabar ciclo"}, {"v": "steam ironing", "t": "Planchar con estación de vapor"}, {"v": "fold house method", "t": "Doblar con el método de la casa"}, {"v": "hang shirts dresses", "t": "Colgar camisas o vestidos en perchas correctas"}, {"v": "hand wash delicates", "t": "Lavar prendas delicadas a mano"}, {"v": "pile folded clothes", "t": "Apilar ropa doblada"}], "pantry": [{"v": "check pantry inventory", "t": "Revisar inventario de despensa"}, {"v": "organize shelves", "t": "Ordenar estantes"}, {"v": "rotate food inventory", "t": "Rotar alimentos"}, {"v": "receive deliveries", "t": "Recibir entregas"}, {"v": "organize canned goods", "t": "Ordenar conservas"}, {"v": "count supplies", "t": "Contar suministros"}, {"v": "restock kitchen inventory", "t": "Reponer inventario de cocina"}, {"v": "label containers", "t": "Etiquetar recipientes"}, {"v": "check expiration dates", "t": "Revisar caducidades"}, {"v": "prepare shopping list", "t": "Preparar lista de la compra"}, {"v": "clean shelves remove jars", "t": "Limpiar estantes retirando tarros"}, {"v": "hand clean china glassware", "t": "Limpiar porcelana y cristalería fina a mano"}, {"v": "sort placemats napkins", "t": "Ordenar manteles individuales y servilletas por juegos"}, {"v": "check stemware", "t": "Comprobar copas sin marcas de agua"}, {"v": "clean pantry trash can", "t": "Limpiar papelera auxiliar"}, {"v": "sweep mop pantry floor", "t": "Barrer y fregar suelo de despensa"}, {"v": "polishing silverware", "t": "Pulir cubertería"}, {"v": "counting silverware", "t": "Contar cubertería"}, {"v": "organizing cutlery drawers", "t": "Ordenar cajones de cubertería"}, {"v": "preparing formal service sets", "t": "Preparar juegos de servicio formal"}, {"v": "inspecting serving pieces", "t": "Revisar piezas de servir"}, {"v": "arranging trays", "t": "Ordenar bandejas"}, {"v": "storing cleaned silverware", "t": "Guardar plata limpia"}, {"v": "preparing banquet service", "t": "Preparar servicio de banquete"}, {"v": "cleaning display cabinets", "t": "Limpiar vitrinas"}], "staircase": [{"v": "dusting banisters", "t": "Quitar polvo de balaustres"}, {"v": "polishing handrails", "t": "Pulir pasamanos"}, {"v": "vacuuming carpet runner", "t": "Aspirar alfombra de escalera"}, {"v": "arranging floral displays", "t": "Arreglar flores"}, {"v": "checking lighting fixtures", "t": "Revisar iluminación"}, {"v": "sweeping steps", "t": "Barrer escalones"}, {"v": "preparing entrance route", "t": "Preparar recorrido de entrada antes de invitados"}, {"v": "cleaning decorative elements", "t": "Limpiar elementos decorativos"}, {"v": "opening curtains", "t": "Abrir cortinas"}, {"v": "closing curtains", "t": "Cerrar cortinas"}], "dressing_room": [{"v": "organize closet", "t": "Ordenar armario"}, {"v": "organize shoes", "t": "Ordenar zapatos"}, {"v": "prepare clothes", "t": "Preparar ropa"}, {"v": "fold garments", "t": "Doblar prendas"}, {"v": "check accessories", "t": "Revisar accesorios"}, {"v": "pick up dry cleaning", "t": "Recoger ropa para tintorería"}, {"v": "organize jewelry trays", "t": "Ordenar bandejas de joyería"}, {"v": "prepare evening outfit", "t": "Preparar conjunto de noche"}, {"v": "organize drawers", "t": "Ordenar cajones"}, {"v": "put clean clothes away", "t": "Guardar ropa limpia"}, {"v": "clean full length mirrors", "t": "Limpiar espejos de cuerpo entero"}, {"v": "keep scented sachets", "t": "Colocar saquitos aromáticos"}, {"v": "sort clothes by type", "t": "Ordenar ropa por prenda, tejido y color"}, {"v": "hang identical hangers", "t": "Colgar en perchas iguales"}, {"v": "fold sweaters same size", "t": "Doblar jerséis al mismo tamaño"}, {"v": "clean shoe soles", "t": "Limpiar suelas y cepillar zapatos"}, {"v": "put shoe trees", "t": "Poner hormas"}, {"v": "store handbags dust bags", "t": "Guardar bolsos con papel y fundas"}, {"v": "tidy watches organizers", "t": "Ordenar relojes y organizadores"}, {"v": "clean jewelry boxes", "t": "Cerrar joyeros y limpiar piezas"}, {"v": "prepare next day outfit", "t": "Preparar ropa del día siguiente"}], "breakfast_room": [{"v": "setting breakfast table", "t": "Poner mesa de desayuno"}, {"v": "preparing coffee service", "t": "Preparar servicio de café"}, {"v": "preparing tea service", "t": "Preparar servicio de té"}, {"v": "arranging newspapers", "t": "Colocar periódicos"}, {"v": "serving breakfast", "t": "Servir desayuno"}, {"v": "clearing breakfast dishes", "t": "Recoger vajilla de desayuno"}, {"v": "replenishing pastries", "t": "Reponer bollería"}, {"v": "preparing juice service", "t": "Preparar servicio de zumo"}, {"v": "arranging flowers", "t": "Arreglar flores"}, {"v": "cleaning table after breakfast", "t": "Limpiar mesa tras desayuno"}], "rear_service_entrance": [{"v": "receive deliveries", "t": "Recibir entregas"}, {"v": "unload groceries", "t": "Descargar compra"}, {"v": "pick up packages", "t": "Recoger paquetes"}, {"v": "organize incoming supplies", "t": "Ordenar suministros entrantes"}, {"v": "review delivery invoices", "t": "Revisar albaranes"}, {"v": "greet service providers", "t": "Recibir proveedores"}, {"v": "move supplies inside", "t": "Mover suministros al interior"}, {"v": "collect laundry deliveries", "t": "Recoger tintorería"}, {"v": "prepare outgoing packages", "t": "Preparar paquetes de salida"}, {"v": "check boxes damage", "t": "Comprobar cajas dañadas"}, {"v": "sweep mop floor", "t": "Barrer y fregar suelo"}, {"v": "clean doormat", "t": "Sacudir o aspirar felpudo"}, {"v": "clean doorknobs intercom", "t": "Limpiar pomos, timbres e interfonos"}, {"v": "dry umbrellas", "t": "Secar paraguas antes de guardarlos"}, {"v": "tidy key board", "t": "Ordenar tablero de llaves"}, {"v": "check delivery board", "t": "Revisar tablero de entregas"}, {"v": "monitor merchandise arrival", "t": "Controlar llegada de mercancía"}], "street_exterior": [{"v": "supermarket groceries", "t": "Comprar en supermercado"}, {"v": "select fresh produce", "t": "Seleccionar fruta y verdura"}, {"v": "check shopping list", "t": "Revisar lista de la compra"}, {"v": "compare product quality", "t": "Comparar calidad de productos"}, {"v": "buy household supplies", "t": "Comprar suministros domésticos"}, {"v": "choose flowers", "t": "Elegir flores"}, {"v": "buy pet food", "t": "Comprar comida para mascotas"}, {"v": "transport groceries", "t": "Transportar la compra"}, {"v": "check special orders", "t": "Revisar encargos especiales"}, {"v": "wait at checkout", "t": "Esperar en caja"}, {"v": "use thermal bags", "t": "Usar bolsas térmicas"}, {"v": "bakery pickup", "t": "Recoger pan o pasteles en panadería"}, {"v": "go pharmacy", "t": "Ir a la farmacia"}, {"v": "go florist", "t": "Comprar flores"}, {"v": "go delicatessen", "t": "Comprar en charcutería gourmet"}, {"v": "return online packages", "t": "Devolver paquetes online"}, {"v": "walk dogs schedule", "t": "Pasear perros en horario establecido"}, {"v": "pick dog excrement", "t": "Recoger excrementos de los perros"}, {"v": "clean dog urine", "t": "Limpiar orina con agua"}, {"v": "take dogs vet", "t": "Llevar perros al veterinario"}, {"v": "take dogs groomer", "t": "Llevar perros a peluquería canina"}, {"v": "sit with pets bench", "t": "Sentarse con mascotas en un banco"}, {"v": "dry cleaner delivery", "t": "Llevar ropa a tintorería"}, {"v": "post office", "t": "Ir a correos"}, {"v": "carry pet supplies", "t": "Transportar suministros de mascotas"}], "lady_study": [{"v": "detailed cleaning", "t": "Limpieza detallada"}, {"v": "surface cleaning", "t": "Limpieza de superficies"}, {"v": "dust desk shelves frames", "t": "Quitar polvo de escritorio, estantes y marcos"}, {"v": "clean computer screen keyboard", "t": "Limpiar pantalla y teclado"}, {"v": "vacuum delicate carpets", "t": "Aspirar alfombras delicadas"}, {"v": "polish hardwood floors", "t": "Pulir suelo de madera"}, {"v": "mail delivery desk", "t": "Colocar cartas y periódicos en el escritorio"}, {"v": "replenish office supplies", "t": "Reponer papelería de lujo"}, {"v": "empty office wastebasket", "t": "Vaciar papelera del despacho"}, {"v": "adjust climate lighting", "t": "Ajustar climatización e iluminación"}, {"v": "light scented candles", "t": "Encender velas aromáticas"}, {"v": "bring collect coffee tray", "t": "Traer o recoger bandeja de café o té"}, {"v": "care desk plants", "t": "Regar y limpiar plantas del escritorio"}], "staff_dining_room": [{"v": "preparing housekeeping schedule", "t": "Preparar horario de limpieza"}, {"v": "organizing daily assignments", "t": "Organizar tareas diarias"}, {"v": "checking cleaning supplies", "t": "Revisar productos de limpieza"}, {"v": "folding uniforms", "t": "Doblar uniformes"}, {"v": "preparing service trays", "t": "Preparar bandejas de servicio"}, {"v": "reviewing task lists", "t": "Revisar listas de tareas"}, {"v": "arranging room keys", "t": "Ordenar llaves"}, {"v": "documenting completed work", "t": "Anotar trabajo completado"}, {"v": "organizing maintenance requests", "t": "Organizar avisos de mantenimiento"}, {"v": "place clean tablecloth", "t": "Poner mantel limpio"}, {"v": "set staff table", "t": "Poner mesa del personal"}, {"v": "bring water and bread", "t": "Traer agua y pan"}, {"v": "serve staff meal", "t": "Servir comida al personal"}, {"v": "clear staff table", "t": "Recoger mesa del personal"}, {"v": "clean staff table", "t": "Limpiar y desinfectar mesa"}], "staff_bathroom": [{"v": "replenish supplies", "t": "Reponer suministros"}, {"v": "change towels", "t": "Cambiar toallas"}, {"v": "clean mirrors", "t": "Limpiar espejos"}, {"v": "organize lockers", "t": "Ordenar taquillas"}, {"v": "check inventory", "t": "Revisar inventario"}, {"v": "prepare bathroom", "t": "Preparar baño"}, {"v": "clean sinks", "t": "Limpiar lavabos"}, {"v": "replenish toilet paper", "t": "Reponer papel higiénico"}, {"v": "clean toilet", "t": "Limpiar inodoro"}, {"v": "clean shower screen", "t": "Limpiar mampara"}, {"v": "prepare shift change", "t": "Preparar baño para cambio de turno"}], "main_door": [{"v": "collect newspaper mailbox", "t": "Recoger periódico del buzón"}, {"v": "greet visitors", "t": "Recibir visitas"}, {"v": "receive deliveries", "t": "Recibir entregas"}, {"v": "check entrance appearance", "t": "Comprobar aspecto de la entrada"}, {"v": "open door service providers", "t": "Abrir puerta a proveedores"}, {"v": "collect packages", "t": "Recoger paquetes"}, {"v": "sweep driveway", "t": "Barrer entrada"}, {"v": "arrange entry flowers", "t": "Arreglar flores de entrada"}, {"v": "open door for lady", "t": "Abrir puerta a la señora"}, {"v": "see lady off", "t": "Despedir a la señora"}, {"v": "wait with door open", "t": "Esperar a la señora con la puerta abierta"}, {"v": "help lady suitcases", "t": "Ayudar a la señora con maletas"}, {"v": "monitor arrivals", "t": "Controlar llegadas"}], "broom_closet": [{"v": "organize cleaning products", "t": "Ordenar productos de limpieza"}, {"v": "change mop heads", "t": "Cambiar cabezales de mopa"}, {"v": "prepare cleaning cart", "t": "Preparar carro de limpieza"}, {"v": "check chemical inventory", "t": "Revisar inventario químico"}, {"v": "store cleaning equipment", "t": "Guardar equipo de limpieza"}, {"v": "refill spray bottles", "t": "Rellenar pulverizadores"}, {"v": "organize shelves", "t": "Ordenar estantes"}, {"v": "collect new supplies", "t": "Recoger suministros nuevos"}, {"v": "label products", "t": "Colocar productos por categoría con etiquetas visibles"}, {"v": "sort bottles sponges cloths", "t": "Ordenar botellas, esponjas, paños y cepillos"}, {"v": "clean store vacuums", "t": "Limpiar y guardar aspiradores, escobas y cubos"}, {"v": "prepare room cleaning kit", "t": "Preparar kit de limpieza por habitación"}], "service_yard": [{"v": "sorting recycling", "t": "Separar plástico, vidrio, papel y residuos"}, {"v": "compost management", "t": "Gestionar compost"}, {"v": "move heavy containers", "t": "Mover contenedores pesados al punto de recogida"}, {"v": "disinfect containers", "t": "Desinfectar contenedores con presión"}, {"v": "hang delicate garments outside", "t": "Tender prendas delicadas al aire"}, {"v": "air duvets pillows rugs", "t": "Airear edredones, almohadas y alfombras"}, {"v": "collect dry laundry", "t": "Recoger ropa seca del patio"}, {"v": "fold garments baskets", "t": "Colocar prendas en cestos"}, {"v": "collect firewood pellets", "t": "Recoger leña o pellets"}, {"v": "greet couriers service entrance", "t": "Recibir repartidores en entrada de servicio"}, {"v": "sweep wash yard", "t": "Barrer y lavar patio de servicio"}, {"v": "open service yard gates", "t": "Abrir portones a contratistas"}, {"v": "dispose household waste", "t": "Eliminar residuos domésticos"}, {"v": "separate recyclable materials", "t": "Separar reciclaje"}, {"v": "transport garbage containers", "t": "Transportar contenedores"}, {"v": "collect recycling containers", "t": "Recoger contenedores de reciclaje"}, {"v": "organize waste area", "t": "Ordenar zona de residuos"}, {"v": "dispose garden waste", "t": "Tirar residuos de jardín"}, {"v": "change garbage bags", "t": "Cambiar bolsas de basura"}]};
+function E(id){return document.getElementById(id);} function V(id){const e=E(id);return e?e.value:"";} function T(id){const e=E(id);return e&&e.options&&e.selectedIndex>=0?e.options[e.selectedIndex].text:(e?e.value:"");} function OPT_PROMPT(id){const e=E(id);return e&&e.options&&e.selectedIndex>=0?(e.options[e.selectedIndex].dataset.prompt||e.options[e.selectedIndex].text):"";} function setStatus(msg){const s=E('status');if(s)s.innerHTML=msg;}
+function fillActivities(){try{const a=E('activity'); const loc=V('location'); const arr=ACTIVITIES_BY_LOCATION[loc]||[]; if(!a)return; const old=a.value; a.innerHTML=''; arr.forEach(function(x){const o=document.createElement('option');o.value=x.v;o.textContent=x.t;a.appendChild(o);}); if([...a.options].some(o=>o.value===old))a.value=old; if(a.options.length===0){const o=document.createElement('option');o.value='no activity available';o.textContent='Sin actividades disponibles';a.appendChild(o);setStatus('⚠ No hay actividades para esta localización.');}}catch(err){setStatus('⚠ Error rellenando actividades: '+err.message);}}
+function compat(){const w=[];
+const workFabrics=['micro stripes','hairline stripe','oxford stripe','bengal stripe','candy stripe','nurse stripe','banker stripe','milleraies','tattersall check','medium gingham','mini gingham','windowpane','hospitality plaid','micro houndstooth','seersucker','micro corduroy','gingham','twill','chambray'];
+const serviceFabrics=['premium barathea','ottoman','fine poplin','crepe','faille','barathea','tropical wool'];
+if(V('uniformType')==='service'){
+  if(serviceFabrics.indexOf(V('fabric'))<0){E('fabric').value='premium barathea';w.push('Tejido corregido para servicio: Premium Barathea');}
+  if(V('apronType')!=='service lace'){E('apronType').value='service lace';w.push('Servicio fuerza delantal con encaje');}
+}
+if(V('uniformType')==='work'){
+  if(workFabrics.indexOf(V('fabric'))<0){E('fabric').value='micro stripes';w.push('Tejido corregido para trabajo');}
+  if(V('apronType')==='service lace'){E('apronType').value='work half';w.push('Delantal corregido para trabajo');}
+}
+if(V('characterCount')==='two'&&['ppp','pp','pmc','pm'].indexOf(V('shot'))>=0){E('shot').value='pa';w.push('Dos personajes fuerza plano americano');}
+setStatus(w.length?'⚠ '+w.join('<br>⚠ '):'✓ V6.8.3 estable.');}
+function randSelect(id,allowed){const e=E(id);if(!e)return;const ops=[...e.options].filter(o=>!allowed||allowed.indexOf(o.value)>=0);if(ops.length)e.value=ops[Math.floor(Math.random()*ops.length)].value;} function randomize(mode){if(mode==='conservative'){randSelect('color',['dusty blue','soft sage','mushroom','warm taupe','navy']);randSelect('shot',['pa','tq','full']);randSelect('lens',['35mm','50mm','85mm']);}else{document.querySelectorAll('select').forEach(s=>randSelect(s.id));}fillActivities();generatePrompt();return false;}
+function characterBlock(){if(V('characterCount')==='two')return `CHARACTER COUNT ABSOLUTE LOCK:
+The image must contain exactly TWO clearly visible adult characters.
+PRIMARY CHARACTER: the maid from the uploaded reference image.
+SECONDARY CHARACTER: ${T('secondaryRole')}.
+Both characters must be physically present in the same scene and inside the frame. If only one person appears, the image is incorrect.
+`; return `CHARACTER COUNT:
+One character only. Do not add a second person.
+`;}
+function globalContextBlock(){return `PRIVATE RESIDENCE LOCK:
+All scenes occur inside a private luxury residence. Never hotel, never hospital, never office, never factory, never commercial building, never employee cafeteria, never institutional facility. Everything belongs to a private household.
+
+NARRATIVE CONTEXT:
+Momento narrativo: ${T('narrativeMoment')}.
+Nivel de formalidad: ${T('formalityLevel')}.
+Actividad de la casa: ${T('houseActivity')}.
+Presencia secundaria: ${T('secondaryPresence')}.
+Iluminación: ${T('lighting')}.
+Estado emocional: ${T('emotionalState')}.
+Estado de la casa: ${T('houseState')}.
+
+COMPOSITION AND PUBLICATION:
+Destino de publicación: ${T('publicationTarget')}.
+Composición: ${T('composition')}.
+Composición narrativa: ${T('narrativeComposition')}.
+Tipo de cámara: ${T('cameraType')}.
+Tratamiento visual: ${T('visualTreatment')}.
+Referencia fotográfica: ${T('photoReference')}.
+
+`;}
+function uniformBlock(){let b=`V6.8.3 UNIFORM LOCKS:
+Uniform type selected: ${T('uniformType')}.
+Apron selected: ${T('apronType')}.
+Dress colour selected: ${T('color')}.
+Fabric selected: ${T('fabric')}.
+Hairstyle selected: ${T('hairstyle')}.
+Stockings selected: ${T('stockings')}.
+Uniform state selected: ${T('uniformState')}.
+
+DRESS LENGTH ABSOLUTE LOCK:
+Dress hem ends exactly at mid-knee. Never above knee. Never calf-length. Never midi. Never long skirt.
+
+APRON LENGTH ABSOLUTE LOCK:
+Apron ends 5–10 cm above dress hem. Never mid-thigh.
+
+`;
+if(V('uniformType')==='service'){
+b+=`SERVICE FABRIC LOCK:
+Formal premium domestic-service cloth. If selected fabric is Premium Barathea or Ottoman, render a refined structured fabric with subtle silk-like luster visible only in highlights. Never glossy satin, never shiny polyester, never costume fabric, never hotel-uniform shine.
+
+SERVICE FOOTWEAR LOCK:
+Service uniform always uses black domestic-service shoes: closed toe, closed heel, plain design, low wedge or low block heel 3–4 cm. Never white shoes with service uniform.
+
+SERVICE COLLAR ABSOLUTE LOCK:
+Mandatory fully white Peter Pan collar. Collar is pure white fabric, rounded Peter Pan shape, completely closed around the neck and trimmed with delicate white lace along the outer edge. Top button always fastened. No open neckline. No shirt collar. No lapel collar. No coloured collar. No work-uniform collar.
+
+SERVICE CUFF LOCK:
+Mandatory pure white cuffs with delicate white lace trim. Cuffs are always visible. Never plain cuffs. Never coloured cuffs.
+
+SERVICE BODICE LOCK:
+Front button placket exists only on the bodice and ends exactly at the natural waist. The placket never continues below the waist. The skirt front is a clean uninterrupted panel with no buttons and no visible placket behind the apron. Exactly FOUR bodice buttons. If the apron partially covers lower buttons, all visible buttons must remain fastened.
+
+SERVICE APRON ABSOLUTE LOCK:
+Pure white formal service half apron with delicate lace trim. Mandatory separate apron garment, visible waistband and visible front panel. No bib, no pockets, no coloured piping, no work-apron construction.
+
+SERVICE CHEST POCKET LOCK:
+No chest pocket. No breast pocket. No pen pocket. No patch pocket on bodice. No hotel uniform pocket. Service uniforms never contain a chest pocket.
+`;
+}else{
+b+=`WORK COLLAR ABSOLUTE LOCK:
+Rounded collar made from exactly the same fabric and colour as the dress. The collar is never white and never contrast fabric. A thin pure white piping follows only the outer perimeter of the rounded collar, 3–5 mm wide. No shirt collar. No lapels. No pointed collar.
+
+WORK SLEEVE ABSOLUTE LOCK:
+Short sleeves made from the same fabric and colour as the dress. Sleeves are cut from a single uninterrupted fabric panel. No horizontal seams, no sleeve yokes, no segmented sleeve construction, no upper-arm seam. Clean straight sleeve finish. No folded cuffs, no turned-up cuffs, no rolled sleeves, no sleeve slit, no opening, no notch. Only thin pure white piping at sleeve edge.
+
+WORK FOOTWEAR CANVAS ABSOLUTE LOCK:
+White canvas domestic-service slip-on shoes. The upper must clearly read as textile canvas fabric: visible woven canvas texture, textile grain, fabric seams, matte fabric surface, soft flexible upper, subtle fabric creasing, fabric edge binding. Closed toe, closed heel, integrated wedge sole approx 4 cm. Slightly used but clean, off-white from normal use. Never leather, never synthetic leather, never polished, never glossy, never plastic, never rubber-looking, never moccasins, never loafers, never nursing shoes.
+
+WORK UNIFORM ABSOLUTE LOCK:
+Practical domestic-service work dress, short sleeves, exactly THREE central buttons unless hidden by bib apron. Straight mid-knee skirt, never A-line, never flared.
+
+`;
+if(V('apronType')==='work bib'){
+b+=`WORK BIB APRON ABSOLUTE LOCK:
+Pure white work bib apron. Large rectangular bib. Two wide white shoulder straps, approx 5–6 cm wide. Straps attach to the upper corners of the bib, pass UNDER the dress collar, continue over the shoulders and cross in an X shape at the back. No shoulder buttons. No Heritage apron. No straight straps. No neck loop. No halter apron. No missing bib. No missing straps. Bib sides descend straight toward the waistband. Exactly two large rectangular lower patch pockets. A horizontal decorative band crosses the bib. A horizontal decorative band crosses the top of each pocket. All decorative bands must be exactly the same fabric and colour as the dress. Decorative bands are never white, never automatic, never contrasting.
+`;
+}else if(V('apronType')==='work half'){
+b+=`WORK HALF APRON ABSOLUTE LOCK:
+Pure white half apron. No bib. No pockets. No lace. No frills. Separate waistband. One continuous inset decorative band running parallel to the left edge, right edge and lower edge of the apron panel, inset approximately 4–5 cm from the edge. The inset band colour and fabric must be exactly the same as the dress. Never white, never automatic, never contrasting.
+`;
+}else{
+b+=`NO APRON SELECTED:
+Dress remains fully visible. No apron must appear.
+`;
+}}
+return b;}
+function petBlock(){const dogActs=['walking Coco and Lola','walk dogs schedule','take dogs vet','take dogs groomer','vet dogs']; if(V('pets')!=='none'||dogActs.indexOf(V('activity'))>=0)return `PET IDENTITY LOCK:
+Coco and Lola are Maltese dogs: small, pure white silky coat, black nose, dark eyes. Never Australian Shepherd, Border Collie, Golden Retriever, Labrador, Poodle, Spaniel or mixed breed.
+
+`; return '';}
+function generatePrompt(){try{compat(); const p=characterBlock()+`
+PRIMARY CHARACTER IDENTITY:
+Use uploaded reference as exact facial identity source.
+
+`+globalContextBlock()+uniformBlock()+`
+SCENE AND ACTION:
+Location: ${T('location')}
+Activity: ${T('activity')}
+Gaze: ${T('gaze')}
+Pets: ${T('pets')}
+
+`+petBlock()+`CAMERA AND STYLE:
+Shot: ${T('shot')}
+Format: ${T('format')}
+Lens: ${T('lens')}
+Camera angle: ${T('angle')}
+Visual style: ${T('visualStyle')}
+Visual style prompt: ${OPT_PROMPT('visualStyle')}
+
+ABSOLUTE FRAMING LOCK:
+Each selected shot type determines exactly how much of the body is visible. Never mix framing definitions.
+
+CONTEXT COHERENCE LOCK:
+The selected activity belongs to the selected location. Do not invent a different room or move the task elsewhere. Service areas must look like private residential service areas, never corporate staff rooms, employee cafeterias, hotels or institutional workplaces.
+
+NEGATIVE PROMPT:
+NO missing service apron, NO missing lace, NO missing white Peter Pan collar, NO missing lace cuffs, NO coloured service collar, NO service shirt collar, NO open service neckline, NO placket below waist, NO visible placket behind apron, NO unbuttoned service uniform, NO white shoes with service uniform, NO plastic-looking shoes, NO glossy shoes, NO rubber-looking shoes, NO leather work shoes, NO smooth leather texture on work shoes, NO overly dirty shoes, NO muddy shoes, NO wrong dog breed, NO short dress, NO calf-length dress, NO long skirt, NO mid-thigh apron, NO bright-new work shoes, NO missing bib apron, NO half apron when bib apron selected, NO shoulder buttons, NO Heritage apron, NO straps over collar, NO white collar on work uniform, NO shirt collar on work uniform, NO horizontal sleeve seam, NO sleeve slit, NO chest pocket on service uniform, NO office break room, NO company canteen, NO hotel staff room, NO wrong footwear.`; E('output').value=p; setStatus('✓ Prompt generado · '+p.length.toLocaleString('es-ES')+' caracteres');}catch(err){setStatus('⚠ Error generando prompt: '+err.message);} return false;}
+function savePreset(){localStorage.setItem('criadas_v683_preset',JSON.stringify(Object.fromEntries([...document.querySelectorAll('select')].map(s=>[s.id,s.value]))));setStatus('✓ Preset guardado');return false;} function loadPreset(){const d=JSON.parse(localStorage.getItem('criadas_v683_preset')||'{}');Object.keys(d).forEach(k=>{if(E(k))E(k).value=d[k];});fillActivities();generatePrompt();return false;} function duplicatePreset(){const d=localStorage.getItem('criadas_v683_preset');if(d){localStorage.setItem('criadas_v683_preset_copia',d);setStatus('✓ Preset duplicado');}else setStatus('⚠ No hay preset guardado');return false;} function deletePreset(){localStorage.removeItem('criadas_v683_preset');localStorage.removeItem('criadas_v683_preset_copia');setStatus('✓ Preset eliminado');return false;} function copyPrompt(){E('output').select();document.execCommand('copy');return false;} function downloadPrompt(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([E('output').value],{type:'text/plain'}));a.download='prompt_criadas_v6_8_3.txt';a.click();return false;}
+window.addEventListener('DOMContentLoaded',function(){fillActivities();generatePrompt();});
+</script></head><body><header><h1>Prompt Builder Criadas V6.8.3</h1><p>V6.8.3: uniforme de servicio corregido, nuevos tejidos y compatibilidad reforzada.</p></header><main><div id="status">✓ Cargado</div>
+<section><h2>Personajes</h2><div class="grid"><label>Número de personajes<select id="characterCount"><option value="one">Un personaje</option><option value="two">Dos personajes</option></select></label><label>Rol del segundo personaje<select id="secondaryRole"><option value="none">Sin segundo personaje</option>
+<option value="lady">Señora de la casa</option>
+<option value="maid">Criada</option>
+<option value="guest">Invitada</option>
+<option value="delivery">Repartidor</option>
+<option value="supplier">Proveedor</option>
+<option value="vet">Veterinario/a</option>
+<option value="gardener">Jardinero/a</option>
+<option value="driver">Chófer</option></select></label></div></section>
+<section><h2>Uniforme</h2><div class="grid"><label>Tipo de uniforme<select id="uniformType" onchange="compat();generatePrompt()"><option value="work">Uniforme de trabajo</option>
+<option value="service">Uniforme de servicio</option></select></label><label>Tipo de delantal<select id="apronType"><option value="work half">Trabajo — medio delantal</option>
+<option value="work bib">Trabajo — delantal con babero</option>
+<option value="service lace">Servicio — delantal con encaje</option>
+<option value="none">Sin delantal</option></select></label><label>Tejido<select id="fabric">
+<option value="micro stripes">Trabajo — micro-rayas</option>
+<option value="hairline stripe">Trabajo — hairline stripe</option>
+<option value="oxford stripe">Trabajo — oxford rayado</option>
+<option value="bengal stripe">Trabajo — bengal stripe</option>
+<option value="candy stripe">Trabajo — candy stripe</option>
+<option value="nurse stripe">Trabajo — nurse stripe</option>
+<option value="banker stripe">Trabajo — rayas banker</option>
+<option value="milleraies">Trabajo — milleraies</option>
+<option value="tattersall check">Trabajo — tattersall check</option>
+<option value="medium gingham">Trabajo — gingham medio</option>
+<option value="mini gingham">Trabajo — mini gingham</option>
+<option value="windowpane">Trabajo — windowpane</option>
+<option value="hospitality plaid">Trabajo — hospitality plaid</option>
+<option value="micro houndstooth">Trabajo — houndstooth pequeño</option>
+<option value="seersucker">Trabajo — seersucker</option>
+<option value="micro corduroy">Trabajo — micro-corduroy</option>
+<option value="gingham">Trabajo — gingham clásico</option>
+<option value="twill">Trabajo — sarga</option>
+<option value="chambray">Trabajo — chambray</option>
+<option value="premium barathea">Servicio — premium barathea</option>
+<option value="ottoman">Servicio — ottoman premium</option>
+<option value="fine poplin">Servicio — popelín fino</option>
+<option value="crepe">Servicio — crepé</option>
+<option value="faille">Servicio — faille</option>
+<option value="barathea">Servicio — barathea</option>
+<option value="tropical wool">Servicio — tropical wool</option>
+</select></label><label>Color principal<select id="color"><option value="ivory">Marfil</option>
+<option value="cream">Crema</option>
+<option value="mushroom">Mushroom</option>
+<option value="pale lavender">Lavanda pálido</option>
+<option value="dusty blue">Dusty blue</option>
+<option value="soft sage">Soft sage</option>
+<option value="sage green">Sage green</option>
+<option value="verdigris">Verdigris</option>
+<option value="warm taupe">Warm taupe</option>
+<option value="muted rose">Muted rose</option>
+<option value="navy">Navy</option>
+<option value="charcoal">Charcoal</option>
+<option value="black">Negro</option>
+<option value="burgundy">Burgundy</option>
+<option value="chocolate">Chocolate</option></select></label><label>Peinado<select id="hairstyle"><option value="preserve">Conservar peinado de referencia</option>
+<option value="low bun">Moño bajo ordenado</option>
+<option value="centered bun">Moño bajo centrado</option>
+<option value="hairnet">Moño con redecilla</option>
+<option value="low ponytail">Coleta baja</option>
+<option value="claw clip updo">Pelo recogido con pinza</option>
+<option value="pinned back">Cabello recogido</option>
+<option value="bob">Bob</option>
+<option value="pixie">Pixie</option></select></label><label>Medias<select id="stockings"><option value="bare">Sin medias</option>
+<option value="porcelain nude">Nude porcelana</option>
+<option value="natural nude">Nude natural</option>
+<option value="champagne nude">Champagne nude</option>
+<option value="sunkissed nude">Nude sunkissed</option>
+<option value="true grey">Gris real</option>
+<option value="black 15 den">Negro 15 den</option>
+<option value="black 40 den">Negro 40 den</option></select></label><label>Estado del uniforme<select id="uniformState"><option value="clean pressed">Limpio y planchado</option>
+<option value="normal used">Uso normal</option>
+<option value="slightly worn">Algo gastado</option>
+<option value="end shift">Final de jornada</option>
+<option value="slightly dirty">Ligeramente sucio</option>
+<option value="task stained">Manchado por la tarea</option>
+<option value="heavy work stained">Muy manchado por trabajo duro</option></select></label></div></section>
+<section><h2>Escena</h2><div class="grid"><label>Localización<select id="location" onchange="fillActivities();generatePrompt()"><option value="dining_room">Comedor</option>
+<option value="living_room">Salón</option>
+<option value="kitchen">Cocina</option>
+<option value="library">Biblioteca</option>
+<option value="terrace">Terraza</option>
+<option value="service_corridor">Pasillo de servicio</option>
+<option value="master_suite">Suite principal</option>
+<option value="staff_room">Habitación del personal</option>
+<option value="master_bathroom">Baño principal</option>
+<option value="garden">Jardín</option>
+<option value="laundry">Lavandería</option>
+<option value="pantry">Despensa</option>
+<option value="staircase">Escalera</option>
+<option value="dressing_room">Vestidor</option>
+<option value="breakfast_room">Salita de desayunar</option>
+<option value="rear_service_entrance">Entrada de servicio trasera</option>
+<option value="street_exterior">Exterior de la residencia / calle</option>
+<option value="lady_study">Despacho privado de la señora</option>
+<option value="staff_dining_room">Comedor del personal</option>
+<option value="staff_bathroom">Baño del personal</option>
+<option value="main_door">Puerta principal</option>
+<option value="broom_closet">Cuarto de limpieza</option>
+<option value="service_yard">Patio de servicio</option></select></label><label>Actividad<select id="activity"></select></label><label>Mascotas<select id="pets"><option value="none">Sin mascotas</option><option value="Coco">Coco</option><option value="Lola">Lola</option><option value="Coco and Lola">Coco y Lola</option></select></label><label>Mirada<select id="gaze"><option value="auto">Automática</option>
+<option value="camera">Mirando a cámara</option>
+<option value="soft_camera">Mirada suave a cámara</option>
+<option value="task">Mirando al trabajo</option>
+<option value="other_person">Mirando a otra persona</option>
+<option value="down">Mirando hacia abajo</option>
+<option value="up">Mirando hacia arriba</option>
+<option value="mirror">Mirando al espejo</option>
+<option value="off_frame">Mirando fuera de encuadre</option>
+<option value="closed_eyes">Ojos cerrados</option>
+<option value="lady">Mirando a la señora</option>
+<option value="dogs">Mirando a los perros</option>
+<option value="guests">Mirando a los invitados</option>
+<option value="object">Mirando un objeto</option>
+<option value="documents">Mirando documentos</option>
+<option value="flowers">Mirando flores</option></select></label><label>Momento narrativo<select id="narrativeMoment"><option value="madrugada">Rutina de madrugada</option>
+<option value="antes_desayuno">Antes del desayuno</option>
+<option value="rutina_manana">Rutina de mañana</option>
+<option value="preparando_invitados">Preparando llegada de invitados</option>
+<option value="antes_invitados">Antes de que lleguen invitados</option>
+<option value="recepcion">Durante una recepción</option>
+<option value="servicio_tarde">Servicio de tarde</option>
+<option value="durante_servicio">Durante el servicio</option>
+<option value="despues_cena">Después de la cena</option>
+<option value="despues_servicio">Después del servicio</option>
+<option value="final_jornada">Final de jornada</option>
+<option value="cierre_casa">Preparando cierre de la casa</option>
+<option value="despues_reprimenda">Después de una reprimenda</option>
+<option value="limpieza_profunda">Día de limpieza profunda</option>
+<option value="lavanderia">Día de lavandería</option>
+<option value="compras">Día de compras</option></select></label><label>Nivel de formalidad<select id="formalityLevel"><option value="trabajo_cotidiano">Trabajo cotidiano</option>
+<option value="trabajo_cuidado">Trabajo cuidado</option>
+<option value="servicio_formal">Servicio formal</option>
+<option value="servicio_gala">Servicio de gala</option>
+<option value="evento_especial">Evento especial</option></select></label><label>Actividad de la casa<select id="houseActivity"><option value="casa_dormida">Casa dormida</option>
+<option value="casa_despertando">Casa despertando</option>
+<option value="actividad_moderada">Actividad moderada</option>
+<option value="actividad_intensa">Actividad intensa</option>
+<option value="visita_importante">Visita importante</option>
+<option value="evento_formal">Evento formal</option></select></label><label>Presencia secundaria<select id="secondaryPresence"><option value="nadie">Nadie</option>
+<option value="senora">Señora</option>
+<option value="otra_criada">Otra criada</option>
+<option value="invitados">Invitados</option>
+<option value="ninos">Niños</option>
+<option value="perros">Perros</option>
+<option value="jardinero">Jardinero</option>
+<option value="repartidor">Repartidor</option>
+<option value="veterinario">Veterinario</option>
+<option value="mantenimiento">Personal de mantenimiento</option></select></label><label>Iluminación<select id="lighting"><option value="natural_manana">Luz natural de mañana</option>
+<option value="hora_dorada">Hora dorada</option>
+<option value="interior_suave">Luz interior suave</option>
+<option value="calida_tarde">Luz cálida de tarde</option>
+<option value="flash_directo">Flash directo</option>
+<option value="nublada_suave">Luz nublada suave</option></select></label><label>Estado emocional<select id="emotionalState"><option value="neutral">Neutral profesional</option>
+<option value="concentrada">Concentrada</option>
+<option value="atenta">Atenta</option>
+<option value="sonrisa_suave">Sonrisa suave</option>
+<option value="sonrisa_cordial">Sonrisa cordial</option>
+<option value="alegre">Alegre</option>
+<option value="recibiendo_instrucciones">Recibiendo instrucciones</option>
+<option value="escuchando">Escuchando atentamente</option>
+<option value="supervision">Bajo supervisión</option>
+<option value="intimidada">Ligeramente intimidada</option>
+<option value="reganada">Regañada</option>
+<option value="insegura">Insegura</option>
+<option value="cansada">Cansada</option>
+<option value="satisfecha">Satisfecha con el trabajo</option>
+<option value="orgullosa">Orgullosa</option>
+<option value="preocupada">Preocupada</option>
+<option value="pensativa">Pensativa</option>
+<option value="discreta">Discreta</option>
+<option value="reservada">Reservada</option>
+<option value="paciente">Paciente</option>
+<option value="nostalgica">Nostálgica</option>
+<option value="pausa">Relajada durante una pausa</option></select></label><label>Estado de la casa<select id="houseState"><option value="impecable">Impecable</option>
+<option value="ordenada">Ordenada</option>
+<option value="ligeramente_vivida">Ligeramente vivida</option>
+<option value="actividad_normal">Actividad normal</option>
+<option value="antes_invitados">Antes de invitados</option>
+<option value="durante_invitados">Durante invitados</option>
+<option value="despues_invitados">Después de invitados</option>
+<option value="despues_servicio">Después del servicio</option>
+<option value="limpieza_proceso">Limpieza en proceso</option>
+<option value="final_jornada">Final de jornada</option></select></label></div></section>
+<section><h2>Fotografía</h2><div class="grid"><label>Plano<select id="shot"><option value="ppp">Primerísimo primer plano — ojos, nariz y boca</option>
+<option value="pp">Primer plano — cabeza completa</option>
+<option value="pmc">Plano medio corto — cabeza, hombros y pecho</option>
+<option value="pm">Plano medio — cabeza hasta cintura</option>
+<option value="pa">Plano americano — cabeza hasta mitad de muslo</option>
+<option value="tq">Plano tres cuartos — cabeza hasta debajo de rodilla</option>
+<option value="full">Cuerpo entero — figura completa</option>
+<option value="wide">Plano general — figura completa + entorno dominante</option>
+<option value="xwide">Gran plano general — entorno dominante, figura pequeña</option></select></label><label>Formato<select id="format"><option value="1:1">1:1 Cuadrado</option>
+<option value="4:5">4:5 Instagram portrait</option>
+<option value="2:3">2:3 Retrato clásico</option>
+<option value="3:4">3:4 Retrato tradicional</option>
+<option value="9:16">9:16 TikTok / Reels / Stories</option>
+<option value="9:19.5">9:19.5 iPhone full screen</option>
+<option value="1:2">1:2 Editorial vertical</option>
+<option value="3:2">3:2 Fotografía clásica</option>
+<option value="4:3">4:3 Tradicional</option>
+<option value="16:9">16:9 Pantalla moderna</option>
+<option value="21:9">21:9 Cine panorámico</option>
+<option value="2.39:1">2.39:1 Cine</option>
+<option value="5:4">5:4 Fotografía clásica</option>
+<option value="A4V">A4 Vertical</option>
+<option value="A4H">A4 Horizontal</option></select></label><label>Lente<select id="lens"><option value="18mm">18 mm gran angular</option>
+<option value="24mm">24 mm gran angular</option>
+<option value="28mm">28 mm documental</option>
+<option value="35mm">35 mm documental</option>
+<option value="50mm">50 mm normal</option>
+<option value="70mm">70 mm tele corto</option>
+<option value="85mm">85 mm retrato</option>
+<option value="105mm">105 mm retrato</option>
+<option value="135mm">135 mm teleobjetivo</option>
+<option value="200mm">200 mm teleobjetivo</option>
+<option value="300mm">300 mm teleobjetivo</option></select></label><label>Ángulo<select id="angle"><option value="eye">Altura de ojos</option>
+<option value="slightly_high">Ligeramente por encima</option>
+<option value="slightly_low">Ligeramente por debajo</option>
+<option value="high">Picado</option>
+<option value="low">Contrapicado</option>
+<option value="dramatic_low">Contrapicado dramático</option>
+<option value="overhead">Cenital</option>
+<option value="bird">Vista de pájaro</option>
+<option value="ceiling">Cámara de techo</option>
+<option value="ground">A ras de suelo</option>
+<option value="through_door">A través de puerta</option>
+<option value="through_window">A través de ventana</option>
+<option value="through_mirror">A través de espejo</option>
+<option value="surveillance_corner">Esquina de vigilancia</option>
+<option value="hidden_observer">Observador oculto</option></select></label><label>Estilo visual<select id="visualStyle"><option value="documentary photography" data-prompt="documentary photography, natural private-residence realism, observational framing">Fotografía documental</option>
+<option value="domestic reportage photography" data-prompt="domestic reportage photography, candid household-service realism">Reportaje doméstico</option>
+<option value="editorial photography" data-prompt="refined editorial photography, elegant but restrained private residence">Fotografía editorial</option>
+<option value="vogue domestic editorial" data-prompt="high-end fashion editorial adapted to a private domestic-service scene, elegant but not glamorous">Editorial Vogue doméstica</option>
+<option value="uniform catalog photography" data-prompt="uniform catalog photography, clear garment visibility, accurate textile and construction details">Catálogo de uniformes</option>
+<option value="professional textile catalog" data-prompt="professional textile catalog photography, fabric detail, garment clarity, neutral commercial lighting">Catálogo textil profesional</option>
+<option value="corporate portrait photography" data-prompt="formal corporate portrait photography, clean private-residence setting">Retrato corporativo</option>
+<option value="environmental portrait" data-prompt="environmental portrait, character embedded in her workplace, natural context">Retrato ambiental</option>
+<option value="portrait character study" data-prompt="portrait character study, restrained emotional presence, clean identity focus">Retrato de personaje</option>
+<option value="direct flash photography" data-prompt="direct on-camera flash photography, realistic shadows, candid domestic immediacy">Flash directo</option>
+<option value="luxury real estate lifestyle photography" data-prompt="luxury real estate lifestyle photography with human domestic-service presence">Lifestyle inmobiliario de lujo</option>
+<option value="smartphone candid photo" data-prompt="casual smartphone photo, realistic domestic imperfection">Foto casual de móvil</option>
+<option value="minimalist digital fashion illustration" data-prompt="minimalist digital fashion illustration, clean line art, soft neutral palette, semi-flat shading">Ilustración editorial minimalista</option>
+<option value="technical uniform illustration" data-prompt="technical uniform illustration, precise construction details, front-facing garment clarity">Ilustración técnica de uniforme</option>
+<option value="coloring_book_pure" data-prompt="TRUE COLOURING-BOOK PAGE: black outlines only on pure white paper; all enclosed areas remain pure white; no shading">Libro para colorear — blanco y negro puro</option></select></label><label>Destino de publicación<select id="publicationTarget"><option value="sin_destino">Sin destino específico</option>
+<option value="instagram_post">Instagram post</option>
+<option value="instagram_story">Instagram story</option>
+<option value="instagram_reel">Instagram reel cover</option>
+<option value="tiktok">TikTok</option>
+<option value="pinterest">Pinterest pin</option>
+<option value="revista_moda">Revista de moda</option>
+<option value="catalogo_uniformes">Catálogo de uniformes</option>
+<option value="catalogo_textil">Catálogo textil</option>
+<option value="ilustracion_novela">Ilustración de novela</option>
+<option value="storyboard">Storyboard</option>
+<option value="fotograma_cine">Fotograma de cine</option>
+<option value="expediente_personal">Expediente de personal</option></select></label><label>Composición<select id="composition"><option value="centrada">Centrada</option>
+<option value="tercios">Regla de los tercios</option>
+<option value="tercio_izq">Tercio izquierdo</option>
+<option value="tercio_der">Tercio derecho</option>
+<option value="simetria">Simetría arquitectónica</option>
+<option value="puerta">Enmarcada por puerta</option>
+<option value="ventana">Enmarcada por ventana</option>
+<option value="pasillo">Vista desde pasillo</option>
+<option value="otra_habitacion">Vista desde otra habitación</option>
+<option value="observacional">Vista observacional</option>
+<option value="esquina">Desde esquina de habitación</option>
+<option value="reflejo_espejo">Reflejo en espejo</option>
+<option value="pov_senora">Punto de vista de la señora</option>
+<option value="pov_criada">Punto de vista de otra criada</option></select></label><label>Composición narrativa<select id="narrativeComposition"><option value="normal">Normal</option>
+<option value="sobre_hombro">Sobre el hombro</option>
+<option value="desde_detras">Desde detrás</option>
+<option value="pov_parcial">POV parcial</option>
+<option value="pov_completo">POV completo</option>
+<option value="puerta">A través de una puerta</option>
+<option value="espejo">A través de un espejo</option>
+<option value="vigilancia">Cámara de vigilancia</option>
+<option value="oculto">Observador oculto</option></select></label><label>Tipo de cámara<select id="cameraType"><option value="profesional">Profesional moderna</option>
+<option value="movil">Móvil</option>
+<option value="compacta_2000s">Compacta digital 2000s</option>
+<option value="polaroid">Polaroid</option>
+<option value="vhs">VHS</option>
+<option value="vigilancia">Cámara de vigilancia</option></select></label><label>Tratamiento visual<select id="visualTreatment"><option value="natural">Color natural</option>
+<option value="suaves">Tonos suaves</option>
+<option value="calidos">Tonos cálidos</option>
+<option value="frios">Tonos fríos</option>
+<option value="neutros">Tonos neutros</option>
+<option value="apagados">Colores apagados</option>
+<option value="grano_pelicula">Grano de película</option>
+<option value="alto_contraste">Alto contraste</option>
+<option value="bajo_contraste">Bajo contraste</option>
+<option value="mate">Acabado mate</option>
+<option value="desaturado">Desaturado</option>
+<option value="rico">Color rico</option>
+<option value="bn">Blanco y negro</option>
+<option value="sepia">Sepia</option>
+<option value="kodak_portra">Kodak Portra</option>
+<option value="fuji_400h">Fuji Pro 400H</option>
+<option value="cine_moderno">Cine moderno</option>
+<option value="cine_90">Cine años 90</option></select></label><label>Referencia fotográfica<select id="photoReference"><option value="ninguna">Ninguna</option>
+<option value="documental_flash_color">Documental social con flash y color saturado</option>
+<option value="retrato_frontal_neutro">Retrato frontal neutro y psicológico</option>
+<option value="cinematografica_escenificada">Escena cinematográfica cuidadosamente escenificada</option>
+<option value="drama_domestico_nocturno">Drama doméstico nocturno e inquietante</option>
+<option value="editorial_producido">Retrato editorial muy producido</option>
+<option value="gran_formato">Gran formato observacional y patrones espaciales</option></select></label></div></section>
+<section><h2>Random y presets</h2><button onclick="return randomize('creative')">Random creativo</button><button onclick="return randomize('balanced')">Random equilibrado</button><button onclick="return randomize('conservative')">Random conservador</button><button onclick="return savePreset()">Guardar preset</button><button onclick="return loadPreset()">Cargar preset</button><button onclick="return duplicatePreset()">Duplicar preset</button><button onclick="return deletePreset()">Eliminar preset</button></section>
+<section><h2>Prompt</h2><button class="primary" onclick="return generatePrompt()">Generar prompt</button><button onclick="return copyPrompt()">Copiar</button><button onclick="return downloadPrompt()">Descargar TXT</button><textarea id="output"></textarea></section></main></body></html>
